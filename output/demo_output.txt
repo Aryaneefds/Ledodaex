@@ -1,0 +1,181 @@
+======================================================================
+LEGAL DOCUMENT EXTRACTOR - DEMO OUTPUT
+======================================================================
+
+This demonstrates the extraction output format using sample data.
+In production, this data would be extracted by AI from your documents.
+
+
+======================================================================
+ADVISOR SUMMARY FORMAT
+======================================================================
+============================================================
+ESTATE PLANNING DOCUMENT SUMMARY
+============================================================
+
+QUICK FACTS
+----------------------------------------
+Document: WILL
+Dated: March 14, 2023
+Jurisdiction: New York
+
+PRINCIPAL
+----------------------------------------
+  Robert James Harrison
+
+FIDUCIARIES
+----------------------------------------
+  Margaret Anne Harrison (Executor)
+  David Michael Harrison (Executor)
+
+BENEFICIARIES
+----------------------------------------
+  Margaret Anne Harrison (Wife)
+  David Michael Harrison (Son)
+  Elizabeth Rose Harrison-Chen (Daughter)
+  James Robert Harrison (Son)
+
+ASSETS MENTIONED
+----------------------------------------
+  Types: Personal Property, Real Estate, Residuary Estate, Vehicle
+  Count: 6 items identified
+
+⚡ ACTION REQUIRED
+----------------------------------------
+  1. Verify beneficiary designations on retirement accounts align with will provisions
+  2. Confirm vacation property title matches trust/will provisions
+  3. Review age 25 trust threshold - consider if appropriate for grandchildren
+  4. Ensure digital asset access information in safe is current
+  5. Discuss pet care plan with Elizabeth Harrison-Chen
+
+⚠️  POTENTIAL ISSUES
+----------------------------------------
+  • Document is from 2023 - recommend annual review
+  • No explicit provision for incapacity/healthcare decisions - recommend healthcare proxy
+  • Digital assets section references password manager but no detailed instructions
+  • Guardian designation only covers minors - no provisions for special needs adult
+  • No specific investment direction for assets held in trust for minors
+
+============================================================
+
+======================================================================
+MARKDOWN REPORT FORMAT
+======================================================================
+# Last Will and Testament of Robert James Harrison
+
+## Executive Summary
+Last Will and Testament of Robert James Harrison (Westchester, NY), executed March 14, 2023.
+Primary beneficiary is wife Margaret Anne Harrison who receives the entire residuary estate.
+If wife predeceases, estate splits equally among three children (David, Elizabeth, James).
+Includes specific bequests of personal property, charitable gifts totaling $75,000, 
+and provisions for minor beneficiaries (trust until age 25). Contains a no-contest clause.
+
+## Document Information
+- **Type:** Will
+- **Jurisdiction:** New York
+- **Date Executed:** March 14, 2023
+
+## Key Parties
+
+### Testator
+- **Robert James Harrison**
+  - Address: 1842 Oak Valley Drive, Westchester, NY
+
+### Executors
+- **Margaret Anne Harrison**
+  - Relationship: Wife
+- **David Michael Harrison**
+  - Relationship: Son
+  - Notes: Born March 15, 1985. Successor executor.
+
+### Beneficiarys
+- **Margaret Anne Harrison**
+  - Relationship: Wife
+- **David Michael Harrison**
+  - Relationship: Son
+  - Notes: Born March 15, 1985. Successor executor.
+- **Elizabeth Rose Harrison-Chen**
+  - Relationship: Daughter
+  - Notes: Born July 22, 1988
+- **James Robert Harrison**
+  - Relationship: Son
+  - Notes: Born December 3, 1992
+
+### Guardian
+- **Patricia Harrison-Wells**
+  - Relationship: Sister
+  - Notes: Guardian for minor children if wife predeceases
+
+### Spouse
+- **Margaret Anne Harrison**
+  - Relationship: Wife
+
+### Other
+- **Maria Santos**
+  - Relationship: Housekeeper
+
+## Assets
+
+### Vehicle
+- 1967 Ford Mustang automobile
+  - Designated to: David Michael Harrison
+
+### Personal Property
+- Collection of first edition books
+  - Designated to: Elizabeth Rose Harrison-Chen
+- Rolex Submariner watch (father's)
+  - Designated to: James Robert Harrison
+- Photography equipment and cameras
+  - Designated to: Michael Chen (grandson)
+
+### Real Estate
+- Vacation property
+  - Location: 445 Lakeview Road, Lake George, NY
+  - Designated to: Margaret Anne Harrison (primary), children (contingent)
+
+### Residuary Estate
+- Residuary Estate
+
+## Distribution Plan
+
+| Beneficiary | Bequest | Conditions | Contingency |
+|------------|---------|------------|-------------|
+| Margaret Anne Harrison | Entire residuary estate (if surviving) | - | If wife predeceases, split equally among three children |
+| David Michael Harrison | 1967 Ford Mustang + 1/3 residuary (if wife predeceases) | - | - |
+| Elizabeth Rose Harrison-Chen | First edition books + 1/3 residuary (if wife predeceases) | - | - |
+| James Robert Harrison | Rolex watch + 1/3 residuary (if wife predeceases) | - | - |
+| Westchester Community Foundation | $50,000 | For scholarship program | - |
+| St. Mary's Hospital | $25,000 | - | - |
+| Maria Santos | $10,000 | In appreciation of service | - |
+
+## Special Provisions
+- **Funeral/Burial:** Cremation requested. Ashes to be scattered at Lake George, NY
+- **Pet Care:** $5,000 to whoever cares for Max (Golden Retriever). Elizabeth preferred.
+- **Charitable Gifts:**
+  - $50,000 to Westchester Community Foundation (scholarship)
+  - $25,000 to St. Mary's Hospital
+- **No Contest Clause:** Yes - beneficiaries who contest may forfeit inheritance
+- **Tax Provisions:** All taxes paid from residuary estate, not apportioned
+
+## ⚡ Action Items for Advisor
+- [ ] Verify beneficiary designations on retirement accounts align with will provisions
+- [ ] Confirm vacation property title matches trust/will provisions
+- [ ] Review age 25 trust threshold - consider if appropriate for grandchildren
+- [ ] Ensure digital asset access information in safe is current
+- [ ] Discuss pet care plan with Elizabeth Harrison-Chen
+
+## ⚠️ Potential Issues
+- Document is from 2023 - recommend annual review
+- No explicit provision for incapacity/healthcare decisions - recommend healthcare proxy
+- Digital assets section references password manager but no detailed instructions
+- Guardian designation only covers minors - no provisions for special needs adult
+- No specific investment direction for assets held in trust for minors
+
+---
+*Extraction Notes: High confidence extraction. All major sections clearly identified. Some relationship details inferred from context.*
+
+======================================================================
+To extract from your own documents, set your API key:
+  export OPENAI_API_KEY='sk-...'
+  python main.py path/to/your/document.pdf
+======================================================================

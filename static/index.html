@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Legal Document Extractor</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0a0a0f;
+            --bg-secondary: #12121a;
+            --bg-card: #1a1a24;
+            --bg-hover: #22222e;
+            --border: #2a2a3a;
+            --text-primary: #ffffff;
+            --text-secondary: #a0a0b0;
+            --text-muted: #606070;
+            --accent: #6366f1;
+            --accent-hover: #818cf8;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --error: #ef4444;
+            --gradient: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #d946ef 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Header */
+        header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding-top: 2rem;
+        }
+
+        .logo {
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+        }
+
+        .tagline {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+        }
+
+        /* Upload Section */
+        .upload-section {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .upload-zone {
+            border: 2px dashed var(--border);
+            border-radius: 12px;
+            padding: 3rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: var(--bg-secondary);
+        }
+
+        .upload-zone:hover, .upload-zone.dragover {
+            border-color: var(--accent);
+            background: rgba(99, 102, 241, 0.05);
+        }
+
+        .upload-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .upload-text {
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        .upload-hint {
+            color: var(--text-muted);
+            font-size: 0.875rem;
+        }
+
+        .file-input {
+            display: none;
+        }
+
+        /* Settings */
+        .settings {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .setting-group {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .setting-group label {
+            display: block;
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .setting-group select,
+        .setting-group input {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text-primary);
+            font-size: 0.9rem;
+        }
+
+        .setting-group select:focus,
+        .setting-group input:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: none;
+            font-size: 0.9rem;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-hover);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .btn-secondary {
+            background: var(--bg-hover);
+            color: var(--text-primary);
+            border: 1px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            background: var(--border);
+        }
+
+        .btn-demo {
+            background: transparent;
+            color: var(--accent);
+            border: 1px solid var(--accent);
+        }
+
+        .btn-demo:hover {
+            background: rgba(99, 102, 241, 0.1);
+        }
+
+        .actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+            justify-content: center;
+        }
+
+        /* Progress */
+        .progress-section {
+            display: none;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .progress-section.active {
+            display: block;
+        }
+
+        .spinner {
+            width: 48px;
+            height: 48px;
+            border: 4px solid var(--border);
+            border-top-color: var(--accent);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1rem;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .progress-text {
+            color: var(--text-secondary);
+        }
+
+        /* Results */
+        .results-section {
+            display: none;
+        }
+
+        .results-section.active {
+            display: block;
+        }
+
+        .results-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .results-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        .export-buttons {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 0.5rem;
+        }
+
+        .tab {
+            padding: 0.5rem 1rem;
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            cursor: pointer;
+            border-radius: 6px;
+            transition: all 0.2s;
+        }
+
+        .tab:hover {
+            color: var(--text-primary);
+            background: var(--bg-hover);
+        }
+
+        .tab.active {
+            color: var(--accent);
+            background: rgba(99, 102, 241, 0.1);
+        }
+
+        /* Cards */
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .card-title {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .card-title .icon {
+            font-size: 1.25rem;
+        }
+
+        /* Summary Stats */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .stat-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 1.25rem;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--accent);
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+            margin-top: 0.25rem;
+        }
+
+        /* People List */
+        .people-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1rem;
+        }
+
+        .person-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 1rem;
+        }
+
+        .person-name {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .person-roles {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.25rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .role-badge {
+            font-size: 0.75rem;
+            padding: 0.125rem 0.5rem;
+            border-radius: 4px;
+            background: rgba(99, 102, 241, 0.2);
+            color: var(--accent);
+        }
+
+        .person-detail {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+        }
+
+        /* Assets */
+        .asset-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .asset-item:last-child {
+            border-bottom: none;
+        }
+
+        .asset-type {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+        }
+
+        .asset-desc {
+            font-weight: 500;
+        }
+
+        .asset-beneficiary {
+            font-size: 0.875rem;
+            color: var(--success);
+        }
+
+        /* Distributions Table */
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 0.75rem 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        th {
+            color: var(--text-secondary);
+            font-weight: 500;
+            font-size: 0.875rem;
+        }
+
+        /* Action Items */
+        .action-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            padding: 0.75rem;
+            background: rgba(245, 158, 11, 0.1);
+            border-radius: 8px;
+            margin-bottom: 0.5rem;
+        }
+
+        .action-icon {
+            color: var(--warning);
+            font-size: 1.25rem;
+        }
+
+        /* Issues */
+        .issue-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            padding: 0.75rem;
+            background: rgba(239, 68, 68, 0.1);
+            border-radius: 8px;
+            margin-bottom: 0.5rem;
+        }
+
+        .issue-icon {
+            color: var(--error);
+            font-size: 1.25rem;
+        }
+
+        /* Executive Summary */
+        .summary-text {
+            background: var(--bg-secondary);
+            border-radius: 8px;
+            padding: 1rem;
+            color: var(--text-secondary);
+            line-height: 1.8;
+        }
+
+        /* Tab Content */
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Error State */
+        .error-message {
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid var(--error);
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-align: center;
+            color: var(--error);
+        }
+
+        /* Selected File */
+        .selected-file {
+            display: none;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            background: var(--bg-secondary);
+            border-radius: 8px;
+            margin-top: 1rem;
+        }
+
+        .selected-file.active {
+            display: flex;
+        }
+
+        .file-icon {
+            font-size: 2rem;
+        }
+
+        .file-info {
+            flex: 1;
+        }
+
+        .file-name {
+            font-weight: 500;
+        }
+
+        .file-size {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+        }
+
+        .remove-file {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            font-size: 1.5rem;
+        }
+
+        .remove-file:hover {
+            color: var(--error);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+
+            .upload-zone {
+                padding: 2rem;
+            }
+
+            .settings {
+                flex-direction: column;
+            }
+
+            .actions {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1 class="logo">Legal Document Extractor</h1>
+            <p class="tagline">AI-powered extraction from wills, trusts, and estate documents</p>
+        </header>
+
+        <!-- Upload Section -->
+        <section class="upload-section" id="uploadSection">
+            <div class="upload-zone" id="uploadZone">
+                <div class="upload-icon">📄</div>
+                <p class="upload-text">Drop your document here or click to browse</p>
+                <p class="upload-hint">Supports PDF, DOCX, and TXT files</p>
+                <input type="file" class="file-input" id="fileInput" accept=".pdf,.docx,.doc,.txt,.md">
+            </div>
+
+            <div class="selected-file" id="selectedFile">
+                <span class="file-icon">📎</span>
+                <div class="file-info">
+                    <div class="file-name" id="fileName"></div>
+                    <div class="file-size" id="fileSize"></div>
+                </div>
+                <button class="remove-file" id="removeFile">&times;</button>
+            </div>
+
+            <div class="settings">
+                <div class="setting-group">
+                    <label for="provider">AI Provider</label>
+                    <select id="provider">
+                        <option value="openai">OpenAI (GPT-4o)</option>
+                        <option value="anthropic">Anthropic (Claude)</option>
+                    </select>
+                </div>
+                <div class="setting-group">
+                    <label for="apiKey">API Key (optional if set in env)</label>
+                    <input type="password" id="apiKey" placeholder="sk-... or leave blank">
+                </div>
+            </div>
+
+            <div class="actions">
+                <button class="btn btn-primary" id="extractBtn" disabled>
+                    Extract Data
+                </button>
+                <button class="btn btn-demo" id="demoBtn">
+                    Try Demo
+                </button>
+            </div>
+        </section>
+
+        <!-- Progress Section -->
+        <section class="progress-section" id="progressSection">
+            <div class="spinner"></div>
+            <p class="progress-text" id="progressText">Uploading document...</p>
+        </section>
+
+        <!-- Results Section -->
+        <section class="results-section" id="resultsSection">
+            <div class="results-header">
+                <h2 class="results-title" id="resultsTitle">Extraction Results</h2>
+                <div class="export-buttons">
+                    <button class="btn btn-secondary" id="exportJson">Export JSON</button>
+                    <button class="btn btn-secondary" id="exportMarkdown">Export Markdown</button>
+                    <button class="btn btn-primary" id="newExtraction">New Extraction</button>
+                </div>
+            </div>
+
+            <div class="tabs">
+                <button class="tab active" data-tab="overview">Overview</button>
+                <button class="tab" data-tab="people">People</button>
+                <button class="tab" data-tab="assets">Assets</button>
+                <button class="tab" data-tab="distributions">Distributions</button>
+                <button class="tab" data-tab="actions">Actions & Issues</button>
+            </div>
+
+            <!-- Overview Tab -->
+            <div class="tab-content active" id="tab-overview">
+                <div class="stats-grid" id="statsGrid"></div>
+                
+                <div class="card">
+                    <div class="card-title"><span class="icon">📋</span> Executive Summary</div>
+                    <div class="summary-text" id="executiveSummary"></div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title"><span class="icon">📅</span> Document Information</div>
+                    <div id="documentInfo"></div>
+                </div>
+            </div>
+
+            <!-- People Tab -->
+            <div class="tab-content" id="tab-people">
+                <div class="people-grid" id="peopleGrid"></div>
+            </div>
+
+            <!-- Assets Tab -->
+            <div class="tab-content" id="tab-assets">
+                <div class="card">
+                    <div id="assetsList"></div>
+                </div>
+            </div>
+
+            <!-- Distributions Tab -->
+            <div class="tab-content" id="tab-distributions">
+                <div class="card">
+                    <div class="table-wrapper">
+                        <table id="distributionsTable">
+                            <thead>
+                                <tr>
+                                    <th>Beneficiary</th>
+                                    <th>Bequest</th>
+                                    <th>Conditions</th>
+                                    <th>Contingency</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Actions Tab -->
+            <div class="tab-content" id="tab-actions">
+                <div class="card">
+                    <div class="card-title"><span class="icon">⚡</span> Action Items for Advisor</div>
+                    <div id="actionItems"></div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title"><span class="icon">⚠️</span> Potential Issues</div>
+                    <div id="issuesList"></div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // State
+        let selectedFile = null;
+        let extractionResult = null;
+
+        // Elements
+        const uploadZone = document.getElementById('uploadZone');
+        const fileInput = document.getElementById('fileInput');
+        const selectedFileEl = document.getElementById('selectedFile');
+        const fileNameEl = document.getElementById('fileName');
+        const fileSizeEl = document.getElementById('fileSize');
+        const removeFileBtn = document.getElementById('removeFile');
+        const extractBtn = document.getElementById('extractBtn');
+        const demoBtn = document.getElementById('demoBtn');
+        const providerSelect = document.getElementById('provider');
+        const apiKeyInput = document.getElementById('apiKey');
+        const uploadSection = document.getElementById('uploadSection');
+        const progressSection = document.getElementById('progressSection');
+        const progressText = document.getElementById('progressText');
+        const resultsSection = document.getElementById('resultsSection');
+
+        // File handling
+        uploadZone.addEventListener('click', () => fileInput.click());
+        
+        uploadZone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            uploadZone.classList.add('dragover');
+        });
+
+        uploadZone.addEventListener('dragleave', () => {
+            uploadZone.classList.remove('dragover');
+        });
+
+        uploadZone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadZone.classList.remove('dragover');
+            if (e.dataTransfer.files.length) {
+                handleFileSelect(e.dataTransfer.files[0]);
+            }
+        });
+
+        fileInput.addEventListener('change', (e) => {
+            if (e.target.files.length) {
+                handleFileSelect(e.target.files[0]);
+            }
+        });
+
+        removeFileBtn.addEventListener('click', () => {
+            selectedFile = null;
+            selectedFileEl.classList.remove('active');
+            extractBtn.disabled = true;
+            fileInput.value = '';
+        });
+
+        function handleFileSelect(file) {
+            selectedFile = file;
+            fileNameEl.textContent = file.name;
+            fileSizeEl.textContent = formatFileSize(file.size);
+            selectedFileEl.classList.add('active');
+            extractBtn.disabled = false;
+        }
+
+        function formatFileSize(bytes) {
+            if (bytes < 1024) return bytes + ' bytes';
+            if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+            return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
+        }
+
+        // Extraction
+        extractBtn.addEventListener('click', startExtraction);
+        demoBtn.addEventListener('click', runDemo);
+
+        async function startExtraction() {
+            if (!selectedFile) return;
+
+            showProgress('Uploading document...');
+
+            const formData = new FormData();
+            formData.append('file', selectedFile);
+            formData.append('provider', providerSelect.value);
+            if (apiKeyInput.value) {
+                formData.append('api_key', apiKeyInput.value);
+            }
+
+            try {
+                const response = await fetch('/api/upload', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(data.detail || 'Upload failed');
+                }
+
+                // Poll for results
+                pollForResults(data.job_id);
+
+            } catch (error) {
+                showError(error.message);
+            }
+        }
+
+        async function pollForResults(jobId) {
+            showProgress('Extracting data with AI...');
+
+            const maxAttempts = 60;
+            let attempts = 0;
+
+            while (attempts < maxAttempts) {
+                try {
+                    const response = await fetch(`/api/jobs/${jobId}`);
+                    const data = await response.json();
+
+                    if (data.status === 'completed') {
+                        extractionResult = data.result;
+                        showResults(data);
+                        return;
+                    } else if (data.status === 'failed') {
+                        throw new Error(data.error || 'Extraction failed');
+                    }
+
+                    // Update progress
+                    if (data.status === 'processing') {
+                        showProgress('AI is analyzing the document...');
+                    }
+
+                    await new Promise(r => setTimeout(r, 1000));
+                    attempts++;
+
+                } catch (error) {
+                    showError(error.message);
+                    return;
+                }
+            }
+
+            showError('Extraction timed out');
+        }
+
+        async function runDemo() {
+            showProgress('Loading demo data...');
+
+            try {
+                const response = await fetch('/api/demo', { method: 'POST' });
+                const data = await response.json();
+
+                extractionResult = data.result;
+                showResults(data);
+
+            } catch (error) {
+                showError(error.message);
+            }
+        }
+
+        function showProgress(text) {
+            uploadSection.style.display = 'none';
+            progressSection.classList.add('active');
+            resultsSection.classList.remove('active');
+            progressText.textContent = text;
+        }
+
+        function showError(message) {
+            progressSection.classList.remove('active');
+            uploadSection.style.display = 'block';
+            alert('Error: ' + message);
+        }
+
+        function showResults(data) {
+            progressSection.classList.remove('active');
+            resultsSection.classList.add('active');
+
+            const result = data.result;
+            document.getElementById('resultsTitle').textContent = 
+                result.document_title || `${formatDocType(result.document_type)} Analysis`;
+
+            renderOverview(result);
+            renderPeople(result.people);
+            renderAssets(result.assets);
+            renderDistributions(result.distributions);
+            renderActions(result);
+        }
+
+        function formatDocType(type) {
+            return type ? type.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase()) : 'Document';
+        }
+
+        function renderOverview(result) {
+            // Stats
+            const statsHtml = `
+                <div class="stat-card">
+                    <div class="stat-value">${result.people?.length || 0}</div>
+                    <div class="stat-label">People</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">${result.assets?.length || 0}</div>
+                    <div class="stat-label">Assets</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">${result.distributions?.length || 0}</div>
+                    <div class="stat-label">Distributions</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">${result.key_action_items?.length || 0}</div>
+                    <div class="stat-label">Action Items</div>
+                </div>
+            `;
+            document.getElementById('statsGrid').innerHTML = statsHtml;
+
+            // Executive Summary
+            document.getElementById('executiveSummary').textContent = 
+                result.executive_summary || 'No summary available';
+
+            // Document Info
+            const infoHtml = `
+                <p><strong>Type:</strong> ${formatDocType(result.document_type)}</p>
+                ${result.jurisdiction ? `<p><strong>Jurisdiction:</strong> ${result.jurisdiction}</p>` : ''}
+                ${result.dates?.document_date ? `<p><strong>Date:</strong> ${result.dates.document_date}</p>` : ''}
+            `;
+            document.getElementById('documentInfo').innerHTML = infoHtml;
+        }
+
+        function renderPeople(people) {
+            if (!people?.length) {
+                document.getElementById('peopleGrid').innerHTML = '<p>No people identified</p>';
+                return;
+            }
+
+            const html = people.map(person => `
+                <div class="person-card">
+                    <div class="person-name">${person.name}</div>
+                    <div class="person-roles">
+                        ${person.roles.map(r => `<span class="role-badge">${formatRole(r)}</span>`).join('')}
+                    </div>
+                    ${person.relationship ? `<div class="person-detail">Relationship: ${person.relationship}</div>` : ''}
+                    ${person.notes ? `<div class="person-detail">${person.notes}</div>` : ''}
+                </div>
+            `).join('');
+
+            document.getElementById('peopleGrid').innerHTML = html;
+        }
+
+        function formatRole(role) {
+            return role.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
+        }
+
+        function renderAssets(assets) {
+            if (!assets?.length) {
+                document.getElementById('assetsList').innerHTML = '<p>No assets identified</p>';
+                return;
+            }
+
+            const html = assets.map(asset => `
+                <div class="asset-item">
+                    <div>
+                        <div class="asset-type">${formatAssetType(asset.asset_type)}</div>
+                        <div class="asset-desc">${asset.description}</div>
+                        ${asset.location ? `<div class="person-detail">${asset.location}</div>` : ''}
+                    </div>
+                    ${asset.beneficiary ? `<div class="asset-beneficiary">→ ${asset.beneficiary}</div>` : ''}
+                </div>
+            `).join('');
+
+            document.getElementById('assetsList').innerHTML = html;
+        }
+
+        function formatAssetType(type) {
+            return type ? type.replace(/_/g, ' ') : 'Other';
+        }
+
+        function renderDistributions(distributions) {
+            const tbody = document.querySelector('#distributionsTable tbody');
+            
+            if (!distributions?.length) {
+                tbody.innerHTML = '<tr><td colspan="4">No distributions found</td></tr>';
+                return;
+            }
+
+            const html = distributions.map(d => `
+                <tr>
+                    <td>${d.beneficiary}</td>
+                    <td>${d.asset_or_share}</td>
+                    <td>${d.conditions || '-'}</td>
+                    <td>${d.contingency || '-'}</td>
+                </tr>
+            `).join('');
+
+            tbody.innerHTML = html;
+        }
+
+        function renderActions(result) {
+            // Action Items
+            const actionItems = result.key_action_items || [];
+            const actionsHtml = actionItems.length 
+                ? actionItems.map(item => `
+                    <div class="action-item">
+                        <span class="action-icon">⚡</span>
+                        <span>${item}</span>
+                    </div>
+                `).join('')
+                : '<p>No action items identified</p>';
+            document.getElementById('actionItems').innerHTML = actionsHtml;
+
+            // Issues
+            const issues = result.potential_issues || [];
+            const issuesHtml = issues.length
+                ? issues.map(issue => `
+                    <div class="issue-item">
+                        <span class="issue-icon">⚠️</span>
+                        <span>${issue}</span>
+                    </div>
+                `).join('')
+                : '<p>No potential issues identified</p>';
+            document.getElementById('issuesList').innerHTML = issuesHtml;
+        }
+
+        // Tabs
+        document.querySelectorAll('.tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+                
+                tab.classList.add('active');
+                document.getElementById(`tab-${tab.dataset.tab}`).classList.add('active');
+            });
+        });
+
+        // Export
+        document.getElementById('exportJson').addEventListener('click', () => {
+            if (!extractionResult) return;
+            downloadFile('extraction.json', JSON.stringify(extractionResult, null, 2), 'application/json');
+        });
+
+        document.getElementById('exportMarkdown').addEventListener('click', async () => {
+            if (!extractionResult) return;
+            
+            // For demo, generate markdown client-side
+            const md = generateMarkdown(extractionResult);
+            downloadFile('extraction.md', md, 'text/markdown');
+        });
+
+        function generateMarkdown(result) {
+            let md = `# ${result.document_title || 'Extraction Results'}\n\n`;
+            md += `## Executive Summary\n${result.executive_summary || 'N/A'}\n\n`;
+            md += `## Document Information\n`;
+            md += `- **Type:** ${formatDocType(result.document_type)}\n`;
+            if (result.jurisdiction) md += `- **Jurisdiction:** ${result.jurisdiction}\n`;
+            if (result.dates?.document_date) md += `- **Date:** ${result.dates.document_date}\n`;
+            md += '\n';
+            
+            if (result.people?.length) {
+                md += `## People\n`;
+                result.people.forEach(p => {
+                    md += `- **${p.name}** (${p.roles.map(formatRole).join(', ')})`;
+                    if (p.relationship) md += ` - ${p.relationship}`;
+                    md += '\n';
+                });
+                md += '\n';
+            }
+
+            if (result.key_action_items?.length) {
+                md += `## Action Items\n`;
+                result.key_action_items.forEach(item => md += `- [ ] ${item}\n`);
+                md += '\n';
+            }
+
+            return md;
+        }
+
+        function downloadFile(filename, content, type) {
+            const blob = new Blob([content], { type });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        // New extraction
+        document.getElementById('newExtraction').addEventListener('click', () => {
+            resultsSection.classList.remove('active');
+            uploadSection.style.display = 'block';
+            selectedFile = null;
+            selectedFileEl.classList.remove('active');
+            extractBtn.disabled = true;
+            fileInput.value = '';
+            extractionResult = null;
+        });
+    </script>
+</body>
+</html>
